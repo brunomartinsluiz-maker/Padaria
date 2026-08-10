@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Padaria - Combos Matinais</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f0e8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #8B4513;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        main {
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        .caixa {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #8B4513;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            background-color: #fff8e7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid #f4c430;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #5c3a1e;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #6d3610;
+        }
+
+        #resultado {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🥐 Padaria - Combos de Café da Manhã</h1>
+    </header>
+
+    <main>
+        <div class="caixa">
+            <h2>Controle de Vendas</h2>
+
+            <div class="info">
+                <p><strong>Estoque Inicial:</strong><br>
+                Simples: 40 | Completo: 25 | Família: 10</p>
+
+                <p><strong>Preços:</strong><br>
+                Simples: R$ 8,00 | Completo: R$ 15,00 | Família: R$ 35,00</p>
+            </div>
+
+            <label>Quantidade Combo Simples:</label>
+            <input type="number" id="simples" value="0" min="0">
+
+            <label>Quantidade Combo Completo:</label>
+            <input type="number" id="completo" value="0" min="0">
+
+            <label>Quantidade Combo Família:</label>
+            <input type="number" id="familia" value="0" min="0">
+
+            <button onclick="vender()">Realizar Venda</button>
+
+            <div id="resultado"></div>
+        </div>
+    </main>
+
+    <script>
+        // Estoque inicial
+        var estoqueSimples = 40;
+        var estoqueCompleto = 25;
+        var estoqueFamilia = 10;
+
+        // Preços
+        var precoSimples = 8;
+        var precoCompleto = 15;
+        var precoFamilia = 35;
+
+        function vender() {
+            // 1. Lê as quantidades adquiridas pelos clientes
+            var qtdSimples = parseInt(document.getElementById("simples").value) || 0;
+            var qtdCompleto = parseInt(document.getElementById("completo").value) || 0;
+            var qtdFamilia = parseInt(document.getElementById("familia").value) || 0;
+
+            // 2. Bloqueia a operação caso falte estoque de algum combo
+            if (qtdSimples > estoqueSimples || qtdCompleto > estoqueCompleto || qtdFamilia > estoqueFamilia) {
+                document.getElementById("resultado").innerHTML =
+                    "<p style='color:red;'><strong>Erro:</strong> Estoque insuficiente! Operação bloqueada.</p>";
+                return;
+            }
+
+            // Atualiza o estoque
+            estoqueSimples = estoqueSimples - qtdSimples;
+            estoqueCompleto = estoqueCompleto - qtdCompleto;
+            estoqueFamilia = estoqueFamilia - qtdFamilia;
+
+            // 3. Calcula o total arrecadado
+            var total = (qtdSimples * precoSimples) + (qtdCompleto * precoCompleto) + (qtdFamilia * precoFamilia);
+
+            // 4. Calcula a média de faturamento (Total / 3)
+            var media = total / 3;
+
+            // 5. Exibe as unidades remanescentes + total + média
+            document.getElementById("resultado").innerHTML =
+                "<p style='color:green;'><strong>Venda realizada com sucesso!</strong></p>" +
+                "<p>Total arrecadado: <strong>R$ " + total.toFixed(2) + "</strong></p>" +
+                "<p>Média de faturamento: <strong>R$ " + media.toFixed(2) + "</strong></p>" +
+                "<p><strong>Unidades remanescentes:</strong></p>" +
+                "<p>Simples: " + estoqueSimples + " | Completo: " + estoqueCompleto + " | Família: " + estoqueFamilia + "</p>";
+        }
+    </script>
+
+</body>
+</html>

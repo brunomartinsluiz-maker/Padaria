@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Padaria - Combos Matinais</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <h1>Padaria - Combos de Café da Manhã</h1>
+    </header>
+
+    <main>
+        <div class="caixa">
+            <h2>Controle de Vendas</h2>
+
+            <div class="info">
+                <p><strong>Estoque Inicial:</strong><br>
+                Simples: 40 | Completo: 25 | Família: 10</p>
+
+                <p><strong>Preços:</strong><br>
+                Simples: R$ 8,00 | Completo: R$ 15,00 | Família: R$ 35,00</p>
+            </div>
+
+            <div class="formulario">
+                <label>Quantidade Combo Simples:</label>
+                <input type="number" id="simples" value="0" min="0">
+
+                <label>Quantidade Combo Completo:</label>
+                <input type="number" id="completo" value="0" min="0">
+
+                <label>Quantidade Combo Família:</label>
+                <input type="number" id="familia" value="0" min="0">
+
+                <button onclick="vender()">Realizar Venda</button>
+            </div>
+
+            <div id="resultado"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
